@@ -1,41 +1,54 @@
-"use client";
-
 import { SkillIcon, skills } from "@/data/skills";
+import { SectionHeading } from "@/components/molecules/section-heading";
 import * as Fade from "@/components/motion/fade";
+
+type Skill = (typeof skills)[number];
+
+/** Grouped by what each tool does in a project, not alphabetically. */
+const GROUPS: { title: string; items: string[] }[] = [
+  { title: "Frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS"] },
+  {
+    title: "Libraries",
+    items: ["React Query", "React Flow", "Shadcn UI", "Zod", "Framer Motion"],
+  },
+  { title: "Backend", items: ["Python", "FastAPI"] },
+  { title: "Data & infra", items: ["MongoDB", "PostgreSQL", "Redis", "Docker"] },
+];
+
+const byName = new Map<string, Skill>(skills.map((s) => [s.name, s]));
+
+function SkillRow({ skill }: { skill: Skill }) {
+  return (
+    <li className="group/skill flex items-center gap-2.5 py-1.5">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border bg-card transition-colors duration-200 group-hover/skill:border-emerald-700/30 dark:group-hover/skill:border-emerald-500/30 [&_svg]:size-3.5! [&_svg]:text-muted-foreground [&_svg]:transition-colors [&_svg]:duration-200 group-hover/skill:[&_svg]:text-emerald-700 dark:group-hover/skill:[&_svg]:text-emerald-400">
+        <SkillIcon name={skill.name} icon={skill.icon} />
+      </span>
+      <span className="text-paragraph-sm text-muted-foreground transition-[color,transform] duration-200 group-hover/skill:translate-x-0.5 group-hover/skill:text-foreground">
+        {skill.name}
+      </span>
+    </li>
+  );
+}
 
 export function SkillsSection() {
   return (
     <section>
-      <Fade.Item>
-        <div className="flex items-center gap-4 mb-10">
-          <h2 className="text-xs lg:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Skills
-          </h2>
-          <div className="flex-1 h-px bg-border" />
-        </div>
-      </Fade.Item>
-      <Fade.Item>
-        <div className="group relative overflow-hidden">
-          {/* Left blur gradient */}
-          <div className="absolute left-0 top-0 bottom-0 w-16 bg-linear-to-r from-background to-transparent z-10 pointer-events-none" />
-          {/* Right blur gradient */}
-          <div className="absolute right-0 top-0 bottom-0 w-16 bg-linear-to-l from-background to-transparent z-10 pointer-events-none" />
-
-          <div className="flex w-max animate-scroll group-hover:paused">
-            {[...skills, ...skills].map((skill, index) => (
-              <div
-                key={`${skill.name}-${index}`}
-                className="flex flex-col items-center gap-2 shrink-0 mx-5 md:mx-10"
-              >
-                <SkillIcon name={skill.name} icon={skill.icon} />
-                <span className="text-xs text-muted-foreground">
-                  {skill.name}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </Fade.Item>
+      <SectionHeading title="Stack" />
+      <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4 md:gap-x-0 md:divide-x md:divide-border">
+        {GROUPS.map((group) => (
+          <Fade.Item key={group.title} className="md:px-6 md:first:pl-0 md:last:pr-0">
+            <h3 className="mb-3 text-label-xs uppercase tracking-[0.06em] text-muted-foreground">
+              {group.title}
+            </h3>
+            <ul>
+              {group.items.map((name) => {
+                const skill = byName.get(name);
+                return skill ? <SkillRow key={name} skill={skill} /> : null;
+              })}
+            </ul>
+          </Fade.Item>
+        ))}
+      </div>
     </section>
   );
 }

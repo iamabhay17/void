@@ -20,18 +20,18 @@ export default function ProjectsPage() {
         {/* Header */}
         <header className="mb-12 mt-4">
           <Fade.Item>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
+            <div className="flex items-center gap-2 text-paragraph-xs text-muted-foreground mb-4">
               <Badge variant="secondary">Projects</Badge>
               <Badge variant="secondary">Open Source</Badge>
             </div>
           </Fade.Item>
           <Fade.Item>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground text-pretty mb-4">
+            <h1 className="text-title-h5 md:text-title-h4 text-foreground text-pretty mb-4">
               Things I&apos;ve Built
             </h1>
           </Fade.Item>
           <Fade.Item>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
+            <p className="text-paragraph-sm text-muted-foreground max-w-xl">
               A collection of projects that showcase my passion for building
               useful tools and exploring new technologies. Each project
               represents a problem I wanted to solve.
@@ -43,7 +43,7 @@ export default function ProjectsPage() {
         <section>
           <Fade.Item>
             <div className="flex items-center gap-4 mb-10">
-              <h2 className="text-xs lg:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+              <h2 className="text-subheading-xs lg:text-subheading-sm uppercase text-muted-foreground">
                 All Projects
               </h2>
               <div className="flex-1 h-px bg-border" />
@@ -53,7 +53,7 @@ export default function ProjectsPage() {
           {/* Projects Grid */}
           {projects.length === 0 ? (
             <div className="text-center border rounded-sm py-12">
-              <p className="text-sm text-muted-foreground">
+              <p className="text-paragraph-sm text-muted-foreground">
                 No projects yet. Check back soon!
               </p>
             </div>

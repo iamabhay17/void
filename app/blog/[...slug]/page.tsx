@@ -3,18 +3,22 @@ import { Link } from "next-view-transitions";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
-import rehypePrettyCode from "rehype-pretty-code";
 import remarkGfm from "remark-gfm";
 import rehypeSlug from "rehype-slug";
 import { getAllBlogs, getBlogBySlug } from "@/lib/blog";
 import { formatDate } from "@/lib/date";
 import { mdxComponents } from "@/lib/mdx-components";
 import { Container } from "@/components/molecules/container";
+import { PageHeader, MetaChip } from "@/components/molecules/page-header";
+import { SectionHeading } from "@/components/molecules/section-heading";
+import { WritingRow } from "@/components/molecules/writing-row";
 import * as Fade from "@/components/motion/fade";
 import {
   TableOfContents,
   MobileTableOfContents,
 } from "@/components/molecules/toc";
+
+const TAG_TINTS = ["violet", "sky", "emerald", "amber"] as const;
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string[] }>;
@@ -71,47 +75,46 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     notFound();
   }
 
+  const morePosts = getAllBlogs()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 2);
+
   return (
     <Fade.Container>
       <Container className="pb-32">
-        <article className="mt-4">
-          {/* Back Button */}
+        <article>
           <Fade.Item>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors mb-8 group"
+              className="group mb-4 inline-flex items-center gap-1 text-label-sm text-muted-foreground transition-colors hover:text-foreground"
             >
               <ArrowLeft
-                className="size-3.5 group-hover:-translate-x-0.5 transition-transform"
+                className="size-3.5 transition-transform group-hover:-translate-x-0.5"
                 aria-hidden="true"
               />
-              Back to Blog
+              Writing
             </Link>
           </Fade.Item>
 
-          {/* Header */}
-          <header className="relative mb-12 pb-10 border-b border-border/50 b">
-            <Fade.Item>
-              <div className="flex flex-wrap items-center gap-2 mb-4">
-                <span className="text-xs tabular-nums font-medium text-primary/80 bg-primary/10 px-2.5 py-1 rounded-md">
-                  {formatDate(post.date)}
-                </span>
-                <span className="text-xs text-muted-foreground/80 bg-muted/50 px-2.5 py-1 rounded-md">
-                  {post.readingTime}
-                </span>
-              </div>
-            </Fade.Item>
-            <Fade.Item>
-              <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold tracking-tight text-foreground text-balance leading-tight mb-4 md:mb-5">
-                {post.title}
-              </h1>
-            </Fade.Item>
-            <Fade.Item>
-              <p className="text-sm md:text-base text-muted-foreground leading-relaxed max-w-2xl">
-                {post.description}
-              </p>
-            </Fade.Item>
-          </header>
+          <PageHeader
+            title={post.title}
+            description={post.description}
+            meta={
+              <>
+                <MetaChip>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                </MetaChip>
+                <MetaChip>{post.readingTime}</MetaChip>
+                {post.tags?.map((tag, i) => (
+                  <MetaChip key={tag} tint={TAG_TINTS[i % TAG_TINTS.length]}>
+                    {tag}
+                  </MetaChip>
+                ))}
+              </>
+            }
+          />
+
+          <div className="mt-10 md:mt-14" />
 
           {/* Content */}
           <Fade.Item>
@@ -124,18 +127,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                     remarkPlugins: [remarkGfm],
                     rehypePlugins: [
                       rehypeSlug,
-                      [
-                        rehypePrettyCode,
-                        {
-                          theme: {
-                            dark: "github-dark",
-                            light: "github-light",
-                          },
-                          keepBackground: false,
-                          defaultLang: "plaintext",
-                          cssVariablePrefix: "--shiki-",
-                        },
-                      ],
                     ],
                   },
                 }}
@@ -143,18 +134,33 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             </div>
           </Fade.Item>
 
-          {/* Footer */}
-          <Fade.Item>
-            <footer className="mt-16 pt-8 border-t border-border">
+          {/* Footer: keep reading, same rows as the homepage */}
+          <footer className="mt-16 md:mt-24">
+            {morePosts.length > 0 && (
+              <section className="mb-10">
+                <SectionHeading title="Keep reading" />
+                <div className="divide-y divide-border border-t border-border">
+                  {morePosts.map((p) => (
+                    <Fade.Item key={p.slug}>
+                      <WritingRow post={p} />
+                    </Fade.Item>
+                  ))}
+                </div>
+              </section>
+            )}
+            <Fade.Item>
               <Link
                 href="/blog"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
+                className="group inline-flex items-center gap-1 border-t border-border pt-6 text-label-sm text-muted-foreground transition-colors hover:text-foreground w-full"
               >
-                <ArrowLeft className="size-3.5" aria-hidden="true" />
-                Back to Blog
+                <ArrowLeft
+                  className="size-3.5 transition-transform group-hover:-translate-x-0.5"
+                  aria-hidden="true"
+                />
+                All writing
               </Link>
-            </footer>
-          </Fade.Item>
+            </Fade.Item>
+          </footer>
         </article>
         {/* TOC Sidebar - Desktop */}
         <aside className="hidden xl:block w-64 pl-10">

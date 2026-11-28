@@ -9,26 +9,33 @@ interface ExperienceItem {
   companyUrl?: string;
   skills: string[];
   description?: string;
+  highlights?: string[];
   logo: StaticImageData;
 }
 
 export const experiences: ExperienceItem[] = [
   {
     period: "Since June 2025",
-    title: "Software Engineer (Platform)",
+    title: "Software Engineer 2 (Platform)",
     company: "HROne",
     companyUrl: "https://www.hrone.cloud",
     skills: [
       "React",
+      "Next.js",
       "TypeScript",
       "FastAPI",
-      "AWS",
       "Python",
       "MongoDB",
       "Redis",
+      "AWS",
     ],
     description:
-      "Working with the platform team to provide solutions for internal teams. Building reusable components and libraries to be used across various teams in the organization.",
+      "Own architecture for the no-code CMS platform. My component and rendering patterns are used org-wide.",
+    highlights: [
+      "AI App Builder: real-time editor + conversational AI. Hours to minutes.",
+      "Visual workflow engine with async, conditional and branching steps.",
+      "RBAC on Redis bitsets: sub-millisecond checks across tenants.",
+    ],
     logo: hroneLogo,
   },
   {
@@ -46,7 +53,13 @@ export const experiences: ExperienceItem[] = [
       "Redis",
     ],
     description:
-      "Involved in the development of core features for the product and worked on the development of the Storage accounts and CQL(cosmocloud query language) feature.",
+      "Early engineer on a no-code backend platform, later acquired by HROne.",
+    highlights: [
+      "5+ API builder templates, incl. Gemini vector search.",
+      "Dynamic RBAC and per-plan rate limiting.",
+      "Billing for multi-user orgs, coupons and quotas.",
+      "Multi-env deployments, secrets, and 10+ workflow nodes.",
+    ],
     logo: cosmoLogo,
   },
   {
@@ -57,7 +70,7 @@ export const experiences: ExperienceItem[] = [
     skills: ["React", "TypeScript", "FastAPI", "AWS", "Python"],
 
     description:
-      "Worked on development of Environments and Secrets feature for the product to streamline API development and testing easier for end user.",
+      "Built Environments and Secrets to simplify API development and testing.",
     logo: cosmoLogo,
   },
 ];

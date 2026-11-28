@@ -34,7 +34,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
       <div className="p-4 sm:p-5">
         <div className="flex items-start justify-between gap-4 mb-3">
-          <h3 className="text-sm lg:text-base font-semibold text-foreground transition-colors duration-150 text-pretty">
+          <h3 className="text-label-sm lg:text-label-md text-foreground transition-colors duration-150 text-pretty">
             {project.title}
           </h3>
           <ArrowUpRight
@@ -42,20 +42,20 @@ export function ProjectCard({ project }: ProjectCardProps) {
             aria-hidden="true"
           />
         </div>
-        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-4">
+        <p className="text-paragraph-sm text-muted-foreground line-clamp-2 mb-4">
           {project.description}
         </p>
         <div className="flex flex-wrap gap-1.5">
           {project.techStack.slice(0, 4).map((tech) => (
             <span
               key={tech}
-              className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground"
+              className="text-label-xs px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground"
             >
               {tech}
             </span>
           ))}
           {project.techStack.length > 4 && (
-            <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground">
+            <span className="text-label-xs px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground">
               +{project.techStack.length - 4}
             </span>
           )}

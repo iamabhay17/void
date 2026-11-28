@@ -3,6 +3,7 @@
 import { Activity } from "@/components/ui/contribution-graph";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Calligraph } from "calligraph";
 
 interface GitHubUser {
   followers: number;
@@ -59,38 +60,43 @@ export const ProfileStats = () => {
   }, []);
 
   const STATS = [
-    { label: "Followers", value: stats.followers, color: "text-primary" },
-    { label: "Repos", value: stats.respositories, color: "text-emerald-500" },
     {
-      label: "Contributions",
+      label: "contributions",
       value: stats.contributions,
-      color: "text-amber-500",
+      className: "text-emerald-700 dark:text-emerald-400",
+    },
+    {
+      label: "repos",
+      value: stats.respositories,
+      className: "text-sky-700 dark:text-sky-400",
+    },
+    {
+      label: "followers",
+      value: stats.followers,
+      className: "text-violet-700 dark:text-violet-400",
     },
   ];
 
   return (
-    <div className="grid grid-cols-3">
-      {STATS.map((stat, index) => (
-        <div
-          key={stat.label}
-          className={cn(
-            "group relative flex flex-col items-center gap-1 py-5 transition-colors hover:bg-muted/30",
-            index !== STATS.length - 1 && "border-r border-border",
-          )}
-        >
-          <span
+    <ul
+      className="grid grid-cols-3 divide-x divide-border overflow-hidden rounded-[8px] border border-border bg-background/60"
+      aria-busy={isLoading}
+    >
+      {STATS.map((stat) => (
+        <li key={stat.label} className="flex min-w-0 flex-col gap-0.5 px-3 py-2.5 sm:px-4 sm:py-3">
+          <Calligraph
+            variant="number"
             className={cn(
-              "text-xl font-bold sm:text-2xl md:text-3xl tabular-nums transition-transform group-hover:scale-105",
-              isLoading ? "animate-pulse text-muted-foreground" : stat.color,
+              "text-label-lg sm:text-title-h6 tabular-nums",
+              stat.className,
+              isLoading && "animate-pulse opacity-60",
             )}
           >
             {stat.value}
-          </span>
-          <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground sm:text-xs">
-            {stat.label}
-          </span>
-        </div>
+          </Calligraph>
+          <span className="truncate text-paragraph-xs text-muted-foreground">{stat.label}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };

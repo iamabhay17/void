@@ -24,11 +24,11 @@ export function BlogCard({ post, showReadingTime = false }: BlogCardProps) {
       <article className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-medium tabular-nums text-muted-foreground">
+            <span className="text-label-xs tabular-nums text-muted-foreground">
               {formatDate(post.date)}
             </span>
             {showReadingTime && post.readingTime && (
-              <span className="text-xs text-muted-foreground/70">
+              <span className="text-paragraph-xs text-muted-foreground/70">
                 {post.readingTime}
               </span>
             )}
@@ -39,10 +39,10 @@ export function BlogCard({ post, showReadingTime = false }: BlogCardProps) {
           />
         </div>
         <div className="space-y-2">
-          <h3 className="text-sm lg:text-base font-semibold text-foreground transition-colors duration-150 text-pretty">
+          <h3 className="text-label-sm lg:text-label-md text-foreground transition-colors duration-150 text-pretty">
             {post.title}
           </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+          <p className="text-paragraph-sm text-muted-foreground line-clamp-2">
             {post.description}
           </p>
         </div>

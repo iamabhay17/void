@@ -75,7 +75,7 @@ export function CommandBlock({
   return (
     <div
       className={cn(
-        "group relative my-6 overflow-hidden rounded-xl border border-border bg-muted/30",
+        "group relative my-6 md:my-10 overflow-hidden rounded-xl border border-border bg-muted/30",
         className,
       )}
     >
@@ -90,7 +90,7 @@ export function CommandBlock({
               key={pm}
               onClick={() => setActiveTab(pm)}
               className={cn(
-                "relative px-3 py-2.5 font-mono text-xs transition-colors",
+                "relative px-3 py-2.5 font-mono text-paragraph-xs transition-colors",
                 activeTab === pm
                   ? "text-foreground"
                   : "text-muted-foreground hover:text-foreground",
@@ -108,7 +108,7 @@ export function CommandBlock({
       {/* Command Content */}
       <div className="relative">
         <pre className="overflow-x-auto p-4">
-          <code className="font-mono text-sm text-muted-foreground">
+          <code className="font-mono text-paragraph-sm text-muted-foreground">
             <span className="select-none text-muted-foreground/60">$ </span>
             {currentCommand}
           </code>

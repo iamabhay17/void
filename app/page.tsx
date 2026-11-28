@@ -6,18 +6,24 @@ import { HeroSection } from "@/components/sections/hero-section";
 import { SocialsSection } from "@/components/sections/socials-section";
 import * as Fade from "@/components/motion/fade";
 import { SkillsSection } from "@/components/sections/skills-section";
+import { HighlightsSection } from "@/components/sections/highlights-section";
+import { OpenSourceSection } from "@/components/sections/open-source-section";
+import { EducationSection } from "@/components/sections/education-section";
 
 export const Homepage = () => {
   return (
     <Container className="pb-32">
-      <Fade.Container className="space-y-16 lg:space-y-20">
+      <Fade.Container className="space-y-16 md:space-y-24">
         <div className="space-y-4">
           <HeroSection />
           <GithubSection />
         </div>
+        <HighlightsSection />
         <ExperienceSection />
+        <OpenSourceSection />
         <SkillsSection />
         <BlogsSection />
+        <EducationSection />
         <SocialsSection />
       </Fade.Container>
     </Container>

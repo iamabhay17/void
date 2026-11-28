@@ -17,8 +17,8 @@ export function ExampleWrapper({ children, className }: ExampleWrapperProps) {
   return (
     <div
       className={cn(
-        "group relative my-8 w-full rounded-2xl overflow-hidden",
-        "bg-gradient-to-b from-muted/30 to-muted/10",
+        "group relative my-6 md:my-10 w-full rounded-2xl overflow-hidden",
+        "bg-muted",
         "border border-border/50",
         "shadow-[0_1px_3px_rgba(0,0,0,0.05),0_4px_12px_rgba(0,0,0,0.04)]",
         "dark:shadow-[0_1px_3px_rgba(0,0,0,0.2),0_4px_12px_rgba(0,0,0,0.15)]",
@@ -27,8 +27,6 @@ export function ExampleWrapper({ children, className }: ExampleWrapperProps) {
         className,
       )}
     >
-      {/* Subtle grid pattern overlay */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,transparent_0%,transparent_49%,var(--border)_49%,var(--border)_51%,transparent_51%,transparent_100%),linear-gradient(to_bottom,transparent_0%,transparent_49%,var(--border)_49%,var(--border)_51%,transparent_51%,transparent_100%)] bg-[size:24px_24px] opacity-[0.03] pointer-events-none" />
 
       <div className="relative p-8 md:p-10 flex items-center justify-center min-h-[200px]">
         {children}
@@ -46,7 +44,7 @@ function ExampleSkeleton() {
     <div className="flex items-center justify-center p-8 min-h-[200px]">
       <div className="flex flex-col items-center gap-3">
         <div className="size-5 border-2 border-muted-foreground/20 border-t-muted-foreground/60 rounded-full animate-spin" />
-        <span className="text-xs font-medium text-muted-foreground/60">
+        <span className="text-label-xs text-muted-foreground/60">
           Loading example...
         </span>
       </div>
@@ -109,7 +107,7 @@ function getExampleComponent(name: string): ComponentType {
       console.error(`Failed to load example "${name}":`, error);
       return {
         default: () => (
-          <div className="p-4 text-sm text-destructive bg-destructive/10 rounded-md">
+          <div className="p-4 text-paragraph-sm text-destructive bg-destructive/10 rounded-md">
             Failed to load example: {name}
           </div>
         ),

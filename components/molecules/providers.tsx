@@ -1,11 +1,12 @@
 "use client";
 
-import { LayoutGroup } from "motion/react";
+import { LayoutGroup, MotionConfig } from "motion/react";
 import { ThemeProvider } from "./theme-provider";
 import { ViewTransitions } from "next-view-transitions";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
+    <MotionConfig reducedMotion="user">
     <LayoutGroup>
       <ViewTransitions>
         <ThemeProvider
@@ -18,5 +19,6 @@ export function Providers({ children }: { children: React.ReactNode }) {
         </ThemeProvider>
       </ViewTransitions>
     </LayoutGroup>
+    </MotionConfig>
   );
 }

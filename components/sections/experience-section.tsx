@@ -1,77 +1,71 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import * as Fade from "@/components/motion/fade";
 import { experiences } from "@/data/experience";
-import Image from "next/image";
+import { SectionHeading } from "@/components/molecules/section-heading";
+import { ExperienceDetails } from "@/components/molecules/experience-details";
 
+/**
+ * Clean list: no timeline rail, no cards. Entries are separated by hairlines;
+ * each row gets a soft background on hover.
+ */
 export const ExperienceSection = () => {
   return (
     <section>
-      <Fade.Item>
-        <div className="flex items-center gap-4 mb-2">
-          <h2 className="text-xs lg:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Experience
-          </h2>
-          <div className="flex-1 h-px bg-border" />
-        </div>
-      </Fade.Item>
-      <div className="space-y-0">
-        {experiences.map((exp, index) => (
-          <Fade.Item key={index}>
-            <div
-              className={`group py-8 hover:bg-accent/30 transition-colors duration-150 -mx-2 px-2 rounded-lg ${index !== experiences.length - 1 ? "border-b border-border" : ""}`}
-            >
-              <div className="flex gap-4">
-                <div className="hidden lg:block shrink-0">
-                  <div className="size-10 sm:size-12 rounded-lg border border-border bg-background overflow-hidden flex items-center justify-center">
+      <SectionHeading title="Experience" />
+      <div className="divide-y divide-border">
+        {experiences.map((exp, index) => {
+          const current = index === 0;
+          return (
+            <Fade.Item key={`${exp.company}-${exp.title}`}>
+              <div className="group -mx-3 rounded-lg px-3 py-5 transition-colors duration-200 hover:bg-muted/50 md:py-6">
+                <div className="flex items-start gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-border bg-card">
                     <Image
                       src={exp.logo}
-                      alt={exp.company}
-                      width={48}
-                      height={48}
+                      alt=""
+                      width={36}
+                      height={36}
                       className="size-full object-contain p-1.5"
                     />
                   </div>
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="flex flex-row items-start justify-between gap-1 sm:gap-4">
-                    <div>
-                      <h3 className="text-sm lg:text-base font-semibold text-foreground leading-tight">
+
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5">
+                      <h3 className="flex flex-wrap items-center gap-2 text-label-md text-foreground">
                         {exp.title}
+                        {current && (
+                          <span className="rounded-full bg-emerald-700/10 px-2 py-0.5 text-label-xs text-emerald-800 dark:bg-emerald-500/15 dark:text-emerald-300">
+                            Now
+                          </span>
+                        )}
                       </h3>
-                      <a
-                        href={exp.companyUrl}
-                        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors duration-150"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {exp.company}
-                        <ArrowUpRight className="size-3.5 opacity-0 group-hover:opacity-100 transition-opacity duration-150" />
-                      </a>
+                      <span className="text-paragraph-xs tabular-nums text-muted-foreground">
+                        {exp.period}
+                      </span>
                     </div>
-                    <span className="text-xs tabular-nums text-muted-foreground">
-                      {exp.period}
-                    </span>
+                    <a
+                      href={exp.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/co inline-flex items-center gap-1 text-paragraph-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {exp.company}
+                      <ArrowUpRight className="size-3.5 transition-transform group-hover/co:-translate-y-0.5 group-hover/co:translate-x-0.5" />
+                    </a>
+
+                    {exp.description && (
+                      <p className="mt-2 max-w-2xl text-paragraph-sm md:text-paragraph-md text-muted-foreground">
+                        {exp.description}
+                      </p>
+                    )}
+                    <ExperienceDetails highlights={exp.highlights} skills={exp.skills} />
                   </div>
                 </div>
               </div>
-              {exp.description && (
-                <p className="text-sm text-muted-foreground leading-relaxed mt-6">
-                  {exp.description}
-                </p>
-              )}
-              <div className="flex flex-wrap gap-2 mt-6">
-                {exp.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </Fade.Item>
-        ))}
+            </Fade.Item>
+          );
+        })}
       </div>
     </section>
   );

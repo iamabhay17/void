@@ -1,5 +1,10 @@
 import {
+  siDocker,
   siFastapi,
+  siNextdotjs,
+  siPostgresql,
+  siTypescript,
+  siZod,
   siFramer,
   siMongodb,
   siPython,
@@ -22,6 +27,14 @@ export const skills = [
   },
   {
     name: "TypeScript",
+    icon: siTypescript,
+  },
+  {
+    name: "Next.js",
+    icon: siNextdotjs,
+  },
+  {
+    name: "Tailwind CSS",
     icon: siTailwindcss,
   },
   {
@@ -47,6 +60,18 @@ export const skills = [
   {
     name: "Redis",
     icon: siRedis,
+  },
+  {
+    name: "PostgreSQL",
+    icon: siPostgresql,
+  },
+  {
+    name: "Docker",
+    icon: siDocker,
+  },
+  {
+    name: "Zod",
+    icon: siZod,
   },
   {
     name: "Framer Motion",

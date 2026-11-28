@@ -56,7 +56,7 @@ export function Callout({
   return (
     <Alert
       variant={config.variant}
-      className={cn("my-6", className)}
+      className={cn("my-6 md:my-8", className)}
       {...props}
     >
       {icon ?? <Icon className="size-4" />}

@@ -1,34 +1,22 @@
 import "@/styles/globals.css";
 import type { Metadata, Viewport } from "next";
-import {
-  Sora,
-  Lexend,
-  JetBrains_Mono,
-  Instrument_Serif,
-} from "next/font/google";
+import { Inter, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Navigation } from "@/components/molecules/navigation";
 import { Providers } from "@/components/molecules/providers";
 import { MobileNavWrapper } from "@/components/molecules/mobile-nav-wrapper";
 
-// Heading font - modern geometric with soft curves
-const sora = Sora({
-  variable: "--font-heading",
+// Inter — matches animations.dev (headings + body)
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
 });
 
-// Body font - designed for optimal reading with built-in spacing
-const lexend = Lexend({
-  variable: "--font-sans",
+// Code font
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-// Code font - optimized for programming
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
 // Accent serif for special elements
@@ -49,7 +37,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Abhay Bhardwaj - Software Engineer",
   description:
-    "Software Engineer based in Uttarakhand, India. Experienced in full-stack development, platform engineering, and building scalable software solutions.",
+    "Fullstack Software Engineer 2 at HROne, based in Noida, India. 3+ years shipping React, Next.js and FastAPI to production — no-code platforms, workflow engines and RBAC systems.",
   keywords: [
     "Software Engineer",
     "Full Stack Developer",
@@ -70,7 +58,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${sora.variable} ${lexend.variable} ${jetbrainsMono.variable} ${instrumentSerif.variable} font-sans antialiased`}
+        className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} font-sans antialiased`}
       >
         <Providers>
           <div className="relative bg-background">

@@ -1,8 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 import { Link as NextViewTransition } from "next-view-transitions";
 import { getTopBlogs } from "@/lib/blog";
+import { WritingRow } from "@/components/molecules/writing-row";
+import { SectionHeading } from "@/components/molecules/section-heading";
 import * as Fade from "@/components/motion/fade";
-import { BlogCard } from "@/components/ui/blog-card";
 
 export function BlogsSection() {
   const blogPosts = getTopBlogs(3);
@@ -13,33 +14,29 @@ export function BlogsSection() {
 
   return (
     <section>
-      <Fade.Item>
-        <div className="flex items-center gap-4 mb-10">
-          <h2 className="text-xs lg:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-            Recent Writing
-          </h2>
-          <div className="flex-1 h-px bg-border" />
-        </div>
-      </Fade.Item>
+      <SectionHeading
+        title="Writing"
+        action={
+          <NextViewTransition
+            href="/blog"
+            className="group inline-flex items-center gap-1 text-label-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            View all
+            <ArrowUpRight
+              className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </NextViewTransition>
+        }
+      />
 
-      <div className="space-y-4">
+      <div className="divide-y divide-border border-t border-border">
         {blogPosts.map((post) => (
           <Fade.Item key={post.slug}>
-            <BlogCard post={post} />
+            <WritingRow post={post} />
           </Fade.Item>
         ))}
       </div>
-      <Fade.Item>
-        <div className="mt-4 pt-4">
-          <NextViewTransition
-            href="/blog"
-            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors duration-150"
-          >
-            View all posts
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
-          </NextViewTransition>
-        </div>
-      </Fade.Item>
     </section>
   );
 }

@@ -1,51 +1,51 @@
+import { Link } from "next-view-transitions";
+import { ArrowUpRight, FlaskConical } from "lucide-react";
 import { Container } from "@/components/molecules/container";
+import { PageHeader, MetaChip } from "@/components/molecules/page-header";
+import { SectionHeading } from "@/components/molecules/section-heading";
 import * as Fade from "@/components/motion/fade";
-import { Badge } from "@/components/ui/badge";
 
 export default function Playground() {
   return (
-    <Fade.Container>
-      <Container className="mb-30">
-        {/* Header */}
-        <header className="mb-12 mt-4">
-          <Fade.Item>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground mb-4">
-              <Badge variant="secondary">Code</Badge>
-              <Badge variant="secondary">Craft</Badge>
-              <Badge variant="secondary">Animations</Badge>
-            </div>
-          </Fade.Item>
-          <Fade.Item>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground text-pretty mb-4">
-              Crafting interfaces &amp; Animations
-            </h1>
-          </Fade.Item>
-          <Fade.Item>
-            <p className="text-sm text-muted-foreground leading-relaxed max-w-xl">
-              A collection of UI components I’ve built to deepen my
-              understanding of interface craft, visual clarity, and purposeful
-              motion.
-            </p>
-          </Fade.Item>
-        </header>
+    <Container className="pb-32">
+      <Fade.Container className="space-y-12 md:space-y-16">
+        <PageHeader
+          title="Playground"
+          description="UI experiments built to sharpen interface craft, visual clarity and purposeful motion."
+          meta={
+            <>
+              <MetaChip>Components</MetaChip>
+              <MetaChip>Animations</MetaChip>
+              <MetaChip>Craft</MetaChip>
+            </>
+          }
+        />
 
-        {/* Section Header */}
         <section>
+          <SectionHeading title="Experiments" />
           <Fade.Item>
-            <div className="flex items-center gap-4 mb-10">
-              <h2 className="text-xs lg:text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                All Projects
-              </h2>
-              <div className="flex-1 h-px bg-border" />
-            </div>
-            <div className="text-center border rounded-sm py-12">
-              <p className="text-sm text-muted-foreground">
-                Cooking something new. Check back soon!
+            <div className="flex flex-col items-center rounded-xl border border-dashed border-border px-6 py-14 text-center">
+              <span className="flex size-10 items-center justify-center rounded-lg bg-violet-700/10 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400">
+                <FlaskConical className="size-5" aria-hidden="true" />
+              </span>
+              <p className="mt-4 text-label-md text-foreground">Cooking something new</p>
+              <p className="mt-1 max-w-sm text-paragraph-sm text-muted-foreground">
+                Experiments land here soon. Meanwhile, the writing has live demos.
               </p>
+              <Link
+                href="/blog"
+                className="group mt-5 inline-flex items-center gap-1 text-label-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                Read the writing
+                <ArrowUpRight
+                  className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
           </Fade.Item>
         </section>
-      </Container>
-    </Fade.Container>
+      </Fade.Container>
+    </Container>
   );
 }

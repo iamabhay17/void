@@ -1,14 +1,12 @@
 "use client";
 
-import { use, useState, useEffect } from "react";
+import { use, useState, useEffect, useRef } from "react";
 import {
   Activity,
   ContributionGraph,
   ContributionGraphBlock,
   ContributionGraphCalendar,
   ContributionGraphFooter,
-  ContributionGraphLegend,
-  ContributionGraphTotalCount,
 } from "../ui/contribution-graph";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { formatDate } from "@/lib/date";
@@ -20,6 +18,7 @@ export function GitHubContributionGraph({
   contributions: Promise<Activity[]>;
 }) {
   const data = use(contributions);
+  const wrapRef = useRef<HTMLDivElement>(null);
 
   const [isMobile, setIsMobile] = useState(false);
 
@@ -30,7 +29,14 @@ export function GitHubContributionGraph({
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
+  // Narrow screens can't fit 12 months: open on the most recent weeks.
+  useEffect(() => {
+    const scroller = wrapRef.current?.querySelector<HTMLElement>(".overflow-x-auto");
+    if (scroller) scroller.scrollLeft = scroller.scrollWidth;
+  }, [data, isMobile]);
+
   return (
+    <div ref={wrapRef}>
     <ContributionGraph
       data={data}
       blockSize={isMobile ? 11 : 13}
@@ -38,7 +44,7 @@ export function GitHubContributionGraph({
       blockRadius={3}
     >
       <ContributionGraphCalendar
-        className="no-scrollbar"
+        className="no-scrollbar mask-[linear-gradient(to_right,transparent,black_2rem)] sm:mask-none"
         title="GitHub Contributions"
       >
         {({ activity, dayIndex, weekIndex }) => (
@@ -78,20 +84,12 @@ export function GitHubContributionGraph({
         )}
       </ContributionGraphCalendar>
 
-      <ContributionGraphFooter className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <ContributionGraphTotalCount>
-          {({ totalCount, year }) => (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground sm:text-sm">
-              <span className="font-semibold text-foreground">
-                {totalCount.toLocaleString("en")}
-              </span>
-              <span>contributions in {year}</span>
-            </div>
-          )}
-        </ContributionGraphTotalCount>
-
+      <ContributionGraphFooter className="mt-3 flex items-center justify-between gap-2">
+        <span className="text-paragraph-xs text-muted-foreground sm:invisible">
+          ← Scroll for earlier
+        </span>
         {/* Legend */}
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+        <div className="flex items-center gap-1.5 text-paragraph-xs text-muted-foreground">
           <span>Less</span>
           <div className="flex gap-0.5">
             {[0, 1, 2, 3, 4].map((level) => (
@@ -112,5 +110,6 @@ export function GitHubContributionGraph({
         </div>
       </ContributionGraphFooter>
     </ContributionGraph>
+    </div>
   );
 }

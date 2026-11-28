@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { Container } from "./container";
 import {
   IconBookmark,
@@ -13,7 +13,8 @@ import { haptic } from "@/lib/haptic";
 import { ThemeToggler } from "../ui/theme-toggler";
 import { Link } from "next-view-transitions";
 import { usePathname, useRouter } from "next/navigation";
-import { memo, useCallback, useMemo } from "react";
+import { memo, useCallback, useState } from "react";
+import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 
 export const Navigation = memo(function Navigation() {
   return (
@@ -37,8 +38,8 @@ export const Navigation = memo(function Navigation() {
 const SiteHeading = memo(function SiteHeading() {
   return (
     <Link href="/" className="group">
-      <h3 className="text-xs lg:text-sm text-muted-foreground transition-colors duration-150">
-        <span className="font-medium text-primary group-hover:text-primary/80 transition-colors duration-150">
+      <h3 className="text-sm text-muted-foreground transition-colors duration-150">
+        <span className="text-primary font-medium group-hover:text-primary/80 transition-colors duration-150">
           Abhay Bhardwaj{" "}
         </span>
         <span className="group-hover:text-foreground transition-colors duration-150">
@@ -79,7 +80,6 @@ export const NavDock = memo(function NavDock({
 }) {
   const router = useRouter();
   const pathname = usePathname();
-  const prefersReducedMotion = useReducedMotion();
 
   const handleActiveTab = useCallback(
     (to: string) => {
@@ -89,92 +89,80 @@ export const NavDock = memo(function NavDock({
     [router],
   );
 
-  const springTransition = useMemo(
-    () =>
-      prefersReducedMotion
-        ? { duration: 0 }
-        : { duration: 0.15, ease: "easeOut" as const },
-    [prefersReducedMotion],
-  );
-
-  if (isMobile) {
-    return (
-      <nav className="flex items-center gap-1 px-1.5 py-1.5 rounded-full border border-border bg-background/95 backdrop-blur-sm shadow-sm will-change-transform">
-        {NAV_ITEMS.map((tab) => {
-          const isActive = pathname === tab.href;
-          const Icon = tab.icon;
-          return (
-            <button
-              key={tab.href}
-              onClick={() => handleActiveTab(tab.href)}
-              className="relative p-2.5 rounded-full active:scale-95 transition-transform"
-              style={{ WebkitTapHighlightColor: "transparent" }}
-              aria-label={tab.label}
-              aria-current={isActive ? "page" : undefined}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="mobile-nav-pill"
-                  className="absolute inset-0 bg-foreground/10 rounded-full"
-                  transition={springTransition}
-                />
-              )}
-              <Icon
-                className={cn(
-                  "relative z-10 transition-colors duration-150",
-                  isActive ? "text-foreground" : "text-muted-foreground",
-                )}
-                stroke={isActive ? 2 : 1.5}
-                size={18}
-              />
-            </button>
-          );
-        })}
-        <span className="w-px h-4 bg-border mx-0.5" aria-hidden="true" />
-        <ThemeToggler
-          className="p-2.5 rounded-full text-muted-foreground hover:text-foreground active:scale-95 transition-colors duration-150"
-          iconSize={18}
-        />
-      </nav>
-    );
+  // Optimistic active tab: moves the highlight on click instead of waiting
+  // for the route to finish loading, then stays in sync with the URL.
+  const [activeHref, setActiveHref] = useState(pathname);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setActiveHref(pathname);
   }
 
+  const activeValue = NAV_ITEMS.some((item) => item.href === activeHref)
+    ? activeHref
+    : null;
+
   return (
-    <nav className="flex items-center gap-0.5 p-1 rounded-full border border-border bg-card/80">
-      {NAV_ITEMS.map((tab) => {
-        const isActive = pathname === tab.href;
-        return (
-          <button
-            key={tab.href}
-            onClick={() => handleActiveTab(tab.href)}
-            className={cn(
-              "relative rounded-full text-xs font-medium px-3 py-1.5 transition-colors duration-150",
-              "focus-visible:outline-2 focus-visible:outline-primary",
-              isActive ? "text-primary-foreground" : "text-muted-foreground",
-            )}
-            style={{ WebkitTapHighlightColor: "transparent" }}
-            aria-current={isActive ? "page" : undefined}
+    <nav>
+      <div
+        className={cn(
+          "flex bg-white dark:bg-black rounded-full p-1 border border-border",
+          // Mobile: never wider than the page content (viewport − 2 × 24px gutter)
+          isMobile && "max-w-[calc(100vw-3rem)] p-1.5",
+        )}
+      >
+        <Tabs
+          value={activeValue}
+          onValueChange={(value: string) => {
+            if (!value.startsWith("http")) setActiveHref(value);
+            handleActiveTab(value);
+          }}
+        >
+          <TabsList
+            className="h-auto bg-transparent p-0 rounded-full"
+            indicatorClassName="bg-muted"
+            indicatorRadius="9999px"
           >
-            {isActive && (
-              <motion.span
-                layoutId="desktop-nav-pill"
-                className="absolute inset-0 bg-primary rounded-full"
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : { duration: 0.15, ease: [0.25, 0.1, 0.25, 1] }
-                }
-              />
-            )}
-            <span className="relative z-10">{tab.label}</span>
-          </button>
-        );
-      })}
-      <span className="w-px h-4 bg-border mx-1" aria-hidden="true" />
-      <ThemeToggler
-        className="p-1.5 rounded-full text-muted-foreground hover:text-foreground hover:bg-accent transition-colors duration-150"
-        iconSize={16}
-      />
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <TabsTrigger
+                  key={item.href}
+                  value={item.href}
+                  data-tab={item.label}
+                  aria-label={isMobile ? item.label : undefined}
+                  className={cn(
+                    "h-8 flex-none rounded-full text-xs/relaxed font-medium text-muted-foreground hover:bg-muted/70 hover:text-muted-foreground dark:text-muted-foreground dark:hover:text-muted-foreground",
+                    isMobile ? "size-11 h-11 px-0" : "px-2.5",
+                  )}
+                  activeClassName="text-primary dark:text-primary"
+                  style={{ WebkitTapHighlightColor: "transparent" }}
+                >
+                  {isMobile ? (
+                    // `size-4.5` class opts out of TabsTrigger's default
+                    // `[&_svg:not([class*='size-'])]:size-3.5` icon sizing.
+                    <Icon size={18} stroke={1.75} className="size-4.5" />
+                  ) : (
+                    item.label
+                  )}
+                </TabsTrigger>
+              );
+            })}
+          </TabsList>
+        </Tabs>
+        <span
+          className={cn("mx-1 my-auto w-px bg-border", isMobile ? "h-6" : "h-4")}
+          aria-hidden="true"
+        />
+        <ThemeToggler
+          iconSize={isMobile ? 18 : 16}
+          className={cn(
+            "flex shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors duration-150 hover:bg-muted/70",
+            isMobile ? "size-11" : "size-8",
+          )}
+          style={{ WebkitTapHighlightColor: "transparent" }}
+        />
+      </div>
     </nav>
   );
 });

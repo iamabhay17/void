@@ -91,10 +91,10 @@ export const TableOfContents = () => {
       animate={{ opacity: 1, x: 0 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3, ease: "easeOut" }}
-      className="hidden xl:block fixed right-24 top-28 w-56"
+      className="hidden min-[1680px]:block fixed top-28 w-56 left-[calc(50%+36rem+1.5rem)]"
     >
       <div className="rounded-lg border border-border/50 bg-card/50 backdrop-blur-sm p-4">
-        <h4 className="text-xs font-semibold uppercase tracking-[0.15em] text-muted-foreground mb-4">
+        <h4 className="text-subheading-xs uppercase text-muted-foreground mb-4">
           On this page
         </h4>
         <div className="flex flex-col gap-0.5">
@@ -103,7 +103,7 @@ export const TableOfContents = () => {
               key={heading.id}
               onClick={() => scrollToHeading(heading.id)}
               className={cn(
-                "text-left text-[13px] transition-colors duration-150 rounded-md py-1.5 relative",
+                "text-left text-paragraph-sm transition-colors duration-150 rounded-md py-1.5 relative",
                 "hover:text-foreground hover:bg-accent/30",
                 activeId === heading.id
                   ? "font-medium text-foreground bg-accent/30"
@@ -153,10 +153,10 @@ export const MobileTableOfContents = () => {
           haptic();
           setIsOpen(true);
         }}
-        className="xl:hidden fixed bottom-20 right-4 z-40 flex items-center gap-2 px-3 py-2 rounded-full border border-border bg-background/95 backdrop-blur-sm shadow-sm"
+        className="min-[1680px]:hidden fixed bottom-20 right-4 z-40 flex items-center gap-2 px-3 py-2 rounded-full border border-border bg-background/95 backdrop-blur-sm shadow-sm"
       >
         <List className="size-4 text-muted-foreground" />
-        <span className="text-xs font-medium text-muted-foreground">
+        <span className="text-label-xs text-muted-foreground">
           Contents
         </span>
       </motion.button>
@@ -171,7 +171,7 @@ export const MobileTableOfContents = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsOpen(false)}
-              className="xl:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm"
+              className="min-[1680px]:hidden fixed inset-0 z-50 bg-background/80 backdrop-blur-sm"
             />
 
             {/* Sheet */}
@@ -180,7 +180,7 @@ export const MobileTableOfContents = () => {
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ duration: 0.25, ease: [0.25, 0.1, 0.25, 1] }}
-              className="xl:hidden fixed bottom-0 left-0 right-0 z-50 max-h-[70vh] rounded-t-2xl border-t border-border bg-background shadow-lg"
+              className="min-[1680px]:hidden fixed bottom-0 left-0 right-0 z-50 max-h-[70vh] rounded-t-2xl border-t border-border bg-background shadow-lg"
             >
               {/* Handle */}
               <div className="flex justify-center py-3">
@@ -189,7 +189,7 @@ export const MobileTableOfContents = () => {
 
               {/* Header */}
               <div className="flex items-center justify-between px-4 pb-3 border-b border-border">
-                <h4 className="text-sm font-semibold text-foreground">
+                <h4 className="text-label-sm text-foreground">
                   On this page
                 </h4>
                 <button
@@ -208,7 +208,7 @@ export const MobileTableOfContents = () => {
                       key={heading.id}
                       onClick={() => handleNavigate(heading.id)}
                       className={cn(
-                        "text-left text-sm transition-colors duration-150 rounded-lg py-2.5 px-3 relative",
+                        "text-left text-paragraph-sm transition-colors duration-150 rounded-lg py-2.5 px-3 relative",
                         "active:scale-[0.98]",
                         activeId === heading.id
                           ? "font-medium text-foreground bg-accent"

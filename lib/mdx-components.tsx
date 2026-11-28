@@ -1,3 +1,4 @@
+import * as React from "react";
 import type { MDXComponents } from "mdx/types";
 import Image from "next/image";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { Example, ExampleWrapper } from "@/components/ui/example";
 import { Callout } from "@/components/ui/callout";
 import { Steps, Step } from "@/components/ui/steps";
 import { CommandBlock } from "@/components/ui/command-block";
+import { MdxCodeBlock } from "@/components/ui/mdx-code-block";
 import {
   ComponentPreview,
   ComponentPreviewStacked,
@@ -73,7 +75,7 @@ export function useMDXComponents(): MDXComponents {
       <Heading
         as="h1"
         className={cn(
-          "mt-8 scroll-m-20 text-xl md:text-2xl font-bold tracking-tight text-foreground first:mt-0",
+          "mt-10 md:mt-14 mb-3 md:mb-4 scroll-m-20 text-title-h6 md:text-title-h5 text-foreground first:mt-0",
           className,
         )}
         {...props}
@@ -83,7 +85,7 @@ export function useMDXComponents(): MDXComponents {
       <Heading
         as="h2"
         className={cn(
-          "mt-10 scroll-m-20 border-b border-border pb-2 text-lg md:text-xl font-semibold tracking-tight text-foreground first:mt-0",
+          "mt-10 md:mt-14 mb-3 md:mb-4 scroll-m-20 border-b border-border pb-3 text-label-lg md:text-title-h6 text-foreground first:mt-0",
           className,
         )}
         {...props}
@@ -93,7 +95,7 @@ export function useMDXComponents(): MDXComponents {
       <Heading
         as="h3"
         className={cn(
-          "mt-8 scroll-m-20 text-base md:text-lg font-semibold tracking-tight text-foreground",
+          "mt-8 md:mt-10 mb-2 md:mb-3 scroll-m-20 text-label-md md:text-label-lg text-foreground",
           className,
         )}
         {...props}
@@ -103,18 +105,18 @@ export function useMDXComponents(): MDXComponents {
       <Heading
         as="h4"
         className={cn(
-          "mt-6 scroll-m-20 text-sm md:text-base font-semibold tracking-tight text-foreground",
+          "mt-6 md:mt-8 mb-2 scroll-m-20 text-label-sm md:text-label-md text-foreground",
           className,
         )}
         {...props}
       />
     ),
 
-    // Paragraphs - consistent text-sm
+    // Paragraphs - 16px body
     p: ({ className, ...props }) => (
       <p
         className={cn(
-          "mt-3 text-sm leading-relaxed text-muted-foreground not-first:mt-3",
+          "mt-4 md:mt-5 text-paragraph-sm md:text-paragraph-md text-muted-foreground first:mt-0",
           className,
         )}
         {...props}
@@ -125,7 +127,7 @@ export function useMDXComponents(): MDXComponents {
     ul: ({ className, ...props }) => (
       <ul
         className={cn(
-          "my-3 ml-6 list-disc text-sm text-muted-foreground [&>li]:mt-1.5",
+          "my-4 md:my-5 ml-5 md:ml-6 list-disc text-paragraph-sm md:text-paragraph-md text-muted-foreground [&>li]:mt-2",
           className,
         )}
         {...props}
@@ -134,7 +136,7 @@ export function useMDXComponents(): MDXComponents {
     ol: ({ className, ...props }) => (
       <ol
         className={cn(
-          "my-3 ml-6 list-decimal text-sm text-muted-foreground [&>li]:mt-1.5",
+          "my-4 md:my-5 ml-5 md:ml-6 list-decimal text-paragraph-sm md:text-paragraph-md text-muted-foreground [&>li]:mt-2",
           className,
         )}
         {...props}
@@ -148,7 +150,7 @@ export function useMDXComponents(): MDXComponents {
     blockquote: ({ className, ...props }) => (
       <blockquote
         className={cn(
-          "relative mt-4 rounded-r-lg border-l-4 rounded-l-sm border-primary/60 bg-muted py-3 pl-6 pr-4 text-sm italic text-muted-foreground",
+          "relative my-6 md:my-8 rounded-r-lg border-l-4 rounded-l-sm border-primary/60 bg-muted py-3 pl-6 pr-4 text-paragraph-sm md:text-paragraph-md italic text-muted-foreground",
           "[&>p]:mt-0 [&>p:not(:first-child)]:mt-2",
           "before:absolute before:left-3 before:top-3 before:text-2xl before:text-primary/30 before:content-['\\201C']",
           className,
@@ -176,38 +178,36 @@ export function useMDXComponents(): MDXComponents {
       );
     },
 
-    // Code blocks with syntax highlighting support
-    pre: ({ className, children, ...props }) => (
-      <pre
-        className={cn("group relative overflow-x-auto", className)}
-        {...props}
-      >
-        {children}
-      </pre>
-    ),
-    code: ({ className, children, ...props }) => {
-      // Check if it's a code block (has data-language) or inline
-      const isCodeBlock = "data-language" in props;
-      if (isCodeBlock) {
-        return (
-          <code className={cn("font-mono text-sm", className)} {...props}>
-            {children}
-          </code>
-        );
-      }
-      // Inline code
+    // Code fences → shadcn CodeBlock (client-side Shiki highlighting)
+    pre: ({ children }) => {
+      const child = React.Children.only(children) as React.ReactElement<{
+        className?: string;
+        children?: React.ReactNode;
+      }>;
+      const code = String(child?.props?.children ?? "");
+      const language =
+        /language-([\w-]+)/.exec(child?.props?.className ?? "")?.[1] ??
+        "plaintext";
       return (
-        <code className={cn("code-inline", className)} {...props}>
-          {children}
-        </code>
+        <MdxCodeBlock
+          code={code}
+          language={language}
+          className="my-6 md:my-10"
+        />
       );
     },
+    // Inline code (fenced code never reaches here — `pre` handles it)
+    code: ({ className, children, ...props }) => (
+      <code className={cn("code-inline", className)} {...props}>
+        {children}
+      </code>
+    ),
 
     // Table
     table: ({ className, ...props }) => (
-      <div className="my-6 w-full overflow-x-auto rounded-lg border border-border">
+      <div className="my-6 md:my-10 w-full overflow-x-auto rounded-lg border border-border">
         <table
-          className={cn("w-full border-collapse text-xs", className)}
+          className={cn("w-full border-collapse text-paragraph-xs", className)}
           {...props}
         />
       </div>
@@ -230,7 +230,7 @@ export function useMDXComponents(): MDXComponents {
     th: ({ className, ...props }) => (
       <th
         className={cn(
-          "px-3 py-2.5 text-left text-xs font-semibold text-foreground [[align=center]]:text-center [[align=right]]:text-right",
+          "px-3 py-2.5 text-left text-label-xs text-foreground [[align=center]]:text-center [[align=right]]:text-right",
           className,
         )}
         {...props}
@@ -239,7 +239,7 @@ export function useMDXComponents(): MDXComponents {
     td: ({ className, ...props }) => (
       <td
         className={cn(
-          "px-3 py-2.5 text-xs text-muted-foreground [[align=center]]:text-center [[align=right]]:text-right",
+          "px-3 py-2.5 text-paragraph-xs text-muted-foreground [[align=center]]:text-center [[align=right]]:text-right",
           className,
         )}
         {...props}
@@ -247,7 +247,7 @@ export function useMDXComponents(): MDXComponents {
     ),
 
     // Horizontal rule
-    hr: ({ ...props }) => <hr className="my-10 border-border" {...props} />,
+    hr: ({ ...props }) => <hr className="my-10 md:my-14 border-border" {...props} />,
 
     // Strong & Emphasis
     strong: ({ className, ...props }) => (
@@ -264,7 +264,7 @@ export function useMDXComponents(): MDXComponents {
     img: ({ src, alt, width, height, ...props }) => {
       if (!src) return null;
       return (
-        <figure className="my-6">
+        <figure className="my-6 md:my-10">
           <Image
             src={src}
             alt={alt || ""}
@@ -274,7 +274,7 @@ export function useMDXComponents(): MDXComponents {
             {...props}
           />
           {alt && (
-            <figcaption className="mt-2 text-center text-xs text-muted-foreground">
+            <figcaption className="mt-2 text-center text-paragraph-xs text-muted-foreground">
               {alt}
             </figcaption>
           )}

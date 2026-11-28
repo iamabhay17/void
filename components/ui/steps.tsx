@@ -23,7 +23,7 @@ export function Step({ className, children, ...props }: StepProps) {
   return (
     <h3
       className={cn(
-        "step relative mt-8 scroll-m-20 text-base font-semibold tracking-tight first:mt-0",
+        "step relative mt-8 scroll-m-20 text-label-md first:mt-0",
         className,
       )}
       {...props}

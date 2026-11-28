@@ -25,7 +25,7 @@ export function CodeBlock({ children, className, ...props }: CodeBlockProps) {
     <pre
       ref={codeRef}
       className={cn(
-        "group relative my-6 overflow-x-auto rounded-lg border border-border text-sm",
+        "group relative my-6 md:my-10 overflow-x-auto rounded-lg border border-border text-sm",
         className,
       )}
       {...props}
